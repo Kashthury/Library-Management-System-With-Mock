@@ -1,11 +1,11 @@
 import type { Book, BorrowRecord, Student } from "../types";
 
 export const mockStudents: Student[] = [
-  { studentId: 1, studentName: "Kamal Perera", age: 21, gender: "M", course: "Computer Science", fineAmount: 0 },
-  { studentId: 2, studentName: "Nimali Fernando", age: 22, gender: "F", course: "Information Technology", fineAmount: 100 },
-  { studentId: 3, studentName: "Arun Kumar", age: 20, gender: "M", course: "Software Engineering", fineAmount: 0 },
-  { studentId: 4, studentName: "Tharushi Silva", age: 23, gender: "F", course: "Business Management", fineAmount: 250 },
-  { studentId: 5, studentName: "Suresh Raj", age: 21, gender: "M", course: "Data Science", fineAmount: 0 }
+  { studentId: 1, studentName: "Kamal Perera", age: 21, gender: "M", course: "Computer Science", fineAmount: 0, outstandingFineAmount: 0 },
+  { studentId: 2, studentName: "Nimali Fernando", age: 22, gender: "F", course: "Information Technology", fineAmount: 100, outstandingFineAmount: 100 },
+  { studentId: 3, studentName: "Arun Kumar", age: 20, gender: "M", course: "Software Engineering", fineAmount: 0, outstandingFineAmount: 0 },
+  { studentId: 4, studentName: "Tharushi Silva", age: 23, gender: "F", course: "Business Management", fineAmount: 250, outstandingFineAmount: 250 },
+  { studentId: 5, studentName: "Suresh Raj", age: 21, gender: "M", course: "Data Science", fineAmount: 0, outstandingFineAmount: 0 }
 ];
 
 export const mockBooks: Book[] = [
@@ -17,8 +17,8 @@ export const mockBooks: Book[] = [
 ];
 
 export const mockBorrowRecords: BorrowRecord[] = [
-  { borrowRecordId: 1, borrowDate: "2026-10-01", returnDate: null, numberOfBooks: 2, studentId: 1, bookId: 1 },
-  { borrowRecordId: 2, borrowDate: "2026-10-02", returnDate: null, numberOfBooks: 1, studentId: 2, bookId: 3 },
-  { borrowRecordId: 3, borrowDate: "2026-09-28", returnDate: null, numberOfBooks: 2, studentId: 3, bookId: 2 },
-  { borrowRecordId: 4, borrowDate: "2026-09-25", returnDate: "2026-10-03", numberOfBooks: 1, studentId: 4, bookId: 5 }
+  { borrowRecordId: 1, borrowDate: "2026-10-01", dueDate: "2026-10-15", returnDate: null, numberOfBooks: 2, studentId: 1, bookId: 1 },
+  { borrowRecordId: 2, borrowDate: "2026-10-02", dueDate: "2026-10-16", returnDate: null, numberOfBooks: 1, studentId: 2, bookId: 3 },
+  { borrowRecordId: 3, borrowDate: "2026-09-28", dueDate: "2026-10-12", returnDate: null, numberOfBooks: 2, studentId: 3, bookId: 2 },
+  { borrowRecordId: 4, borrowDate: "2026-09-25", dueDate: "2026-10-09", returnDate: "2026-10-03", numberOfBooks: 1, studentId: 4, bookId: 5 }
 ];

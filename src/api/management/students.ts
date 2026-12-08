@@ -21,6 +21,7 @@ export const studentsApi = {
       studentId: Math.max(0, ...database.students.map((item) => item.studentId)) + 1,
       ...input,
       fineAmount: 0,
+      outstandingFineAmount: 0,
     };
     database.students.push(student);
     return wait(copy(student));
@@ -49,7 +50,8 @@ export const studentsApi = {
     if (input.lateDays < 0) throw new Error("Late days cannot be negative");
     const rule = FINE_RULES.find(({ min, max }) => input.lateDays >= min && input.lateDays <= max);
     if (!rule) throw new Error("Fine rule not found");
-    student.fineAmount = rule.amount;
+    student.fineAmount += rule.amount;
+    student.outstandingFineAmount += rule.amount;
     return wait(copy(student));
   },
 };

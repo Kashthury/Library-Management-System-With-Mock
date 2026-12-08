@@ -1,12 +1,19 @@
 import { mockBooks, mockBorrowRecords, mockStudents } from "../../data/mockData";
-import type { Book, Student } from "../../types";
+import type { Book, PaymentRecord, Student } from "../../types";
 
 /** Shared in-memory mock database used by all management services. */
 export const database = {
   students: [...mockStudents],
   books: [...mockBooks],
   borrowRecords: [...mockBorrowRecords],
+  payments: [] as PaymentRecord[],
 };
+
+database.borrowRecords.forEach((record) => {
+  record.paymentStatus ??= "NONE";
+  record.fineAmount ??= 0;
+  record.outstandingFineAmount ??= 0;
+});
 
 export const wait = <T,>(data: T): Promise<T> =>
   new Promise((resolve) => setTimeout(() => resolve(data), 150));
